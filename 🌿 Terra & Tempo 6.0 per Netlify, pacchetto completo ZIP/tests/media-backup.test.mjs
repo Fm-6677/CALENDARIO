@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('protected media endpoint and restore flow',()=>{const back=readFileSync('netlify/functions/media-backup.mjs','utf8');const front=readFileSync('public/index.html','utf8');assert.match(back,/if\(!auth\(request\)\)/);assert.match(back,/array.byteLength>maxSize/);assert.match(back,/getWithMetadata/);assert.match(front,/mediaCloudRestore/);});

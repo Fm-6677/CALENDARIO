@@ -1,0 +1,2 @@
+import {json,auth,denied,pushAll} from './lib/common.mjs';
+export default async request=>{if(request.method!=='POST')return json({error:'Metodo non supportato'},405);if(!auth(request))return denied();try{const result=await pushAll({title:'Terra & Tempo · Test',body:'Le notifiche Web Push sono attive.',tag:'terra-test'});return json({ok:true,...result})}catch(e){return json({error:'Invio non riuscito: '+e.message},502)}};

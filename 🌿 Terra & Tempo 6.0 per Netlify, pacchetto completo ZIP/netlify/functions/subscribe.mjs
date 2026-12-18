@@ -1,0 +1,2 @@
+import {json,auth,denied,subscriptionValid,subStore,digest} from './lib/common.mjs';
+export default async request=>{if(request.method!=='POST')return json({error:'Metodo non supportato'},405);if(!auth(request))return denied();try{const {subscription:s}=await request.json();if(!subscriptionValid(s))return json({error:'Sottoscrizione non valida'},400);const store=subStore();await store.setJSON('sub-'+digest(s.endpoint),s);return json({ok:true})}catch(e){return json({error:'Impossibile registrare: '+e.message},400)}};

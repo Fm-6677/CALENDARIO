@@ -1,0 +1,27 @@
+TERRA & TEMPO - MODULO VOCALE v7
+
+Questo pacchetto e un AGGIORNAMENTO INTEGRABILE nel progetto Netlify esistente, NON sostituisce le funzioni di backup cloud, push o allegati.
+
+INSTALLAZIONE SU NETLIFY (repository Git gia collegato):
+1. Copiare il file voice-assistant.js nella cartella che contiene index.html della propria applicazione.
+2. In index.html, prima di </body>, aggiungere la riga:
+   <script defer src="./voice-assistant.js"></script>
+3. Pubblicare le modifiche tramite Git/Netlify.
+4. Aprire il sito HTTPS, cliccare "Inserimento vocale", consentire il microfono e parlare.
+5. Rivedere la trascrizione e i dettagli, scegliere "Apri nell'agenda" e SALVARE nel normale modulo di Terra & Tempo.
+
+ESEMPI DI COMANDI:
+- "Nota comprare il regalo per Luca"
+- "Appuntamento dal commercialista domani alle 16"
+- "Compleanno di Anna il 12 maggio"
+- "Scadenza pagamento bolletta il 20 gennaio alle 10"
+- "Evento cena con amici venerdi alle 20"
+
+FUNZIONAMENTO E LIMITI:
+- Supporta i moduli originali di Terra & Tempo: entryDialog e noteDialog, con i relativi campi eTitle, eType, eDate, eTime, eRepeat, eDesc, nTitle, nBody.
+- Il testo viene proposto per correzione; nulla e salvato automaticamente senza il tuo consenso.
+- Compatibilita vocale dipendente dal browser. Quando il riconoscimento non e supportato, il pannello permette l'inserimento testuale.
+- Il riconoscimento in alcuni browser utilizza servizi remoti; non considerarlo privato o offline.
+- La data viene interpretata in italiano su frasi frequenti. Verificare sempre date ambigue, nomi e orari.
+- Sono lasciati intatti salvataggio, allegati, Netlify Blobs, Push ed esportazioni gia presenti nel progetto di partenza.
+- Questo modulo e stato costruito per la struttura dei moduli precedenti; non e stata verificata la compatibilita con lo ZIP v6 non disponibile in questo spazio di lavoro.
