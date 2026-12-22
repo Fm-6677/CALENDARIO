@@ -1,0 +1,3 @@
+node_modules/
+# Generato durante la build da client/account.js
+public/account.js

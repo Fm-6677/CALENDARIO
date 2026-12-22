@@ -1,4 +1,5 @@
 [build]
+  command = "npm run build"
   publish = "public"
   functions = "netlify/functions"
 
@@ -15,5 +16,10 @@
 
 [[headers]]
   for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/account.js"
   [headers.values]
     Cache-Control = "no-cache"

@@ -15,12 +15,12 @@ Agenda italiana PWA (salvia/sabbia/terracotta), festività, eventi, note, contat
 
 ## Funzionamento
 
-- Note/eventi conservati nel browser come nelle versioni precedenti; il cloud riceve **soltanto titolo, tipo e istante degli avvisi**, non il corpo delle note, né la rubrica.
+- Senza accesso, note ed eventi restano nel browser. Con l'accesso (vedi "Versione 7") eventi, note, contatti e personalizzazioni sono salvati anche nel database del progetto. Il servizio Web Push riceve **soltanto titolo, tipo e istante degli avvisi**.
 - I promemoria locali scelti con `datetime-local` vengono convertiti da ora del dispositivo a UTC prima di inviarli al server.
 - La PWA invia automaticamente l'elenco aggiornato al salvataggio quando la sessione è collegata, oppure dal pulsante **Sincronizza promemoria**.
 - Netlify Scheduled Function controlla ogni minuto UTC e inoltra via Web Push tutte le notifiche scadute fino a 24 ore prima. Non è una garanzia di consegna al minuto esatto: dipende dalla piattaforma e dal servizio push.
 - L'autenticazione iniziale è **single-user** mediante codice segreto protetto da HTTPS. Non è un sistema multiutente con account/ruoli. Il codice resta in `sessionStorage` sul dispositivo che lo inserisce; proteggi i tuoi dispositivi.
-- I promemoria dell'ultimo dispositivo che ha effettuato la sincronizzazione sostituiscono quelli cloud precedenti (modello **un'agenda personale**). I dati di calendari e note **non** vengono sincronizzati fra dispositivi.
+- I promemoria dell'ultimo dispositivo che ha effettuato la sincronizzazione sostituiscono quelli cloud precedenti (modello **un'agenda personale**). Calendari e note si sincronizzano separatamente, con l'account.
 - Blobs è un database key-value con concorrenza limitata: possono esistere condizioni di gara fra sincronizzazione e invio; per uso critico o multiutente serve database transazionale e coda reale. La funzione segna l'avviso come gestito prima dell'invio, così limita i duplicati ma i fallimenti temporanei possono comportare avvisi mancati.
 
 ## Test
@@ -57,3 +57,10 @@ Agenda italiana PWA (salvia/sabbia/terracotta), festività, eventi, note, contat
 
 ## Backup cloud degli allegati - Terra & Tempo 6
 In Collegamenti: connetti Netlify con PUSH_ACCESS_TOKEN, premi Esegui backup allegati oppure Ripristina allegati mancanti. Il sistema conserva i file originali in IndexedDB e copie in Netlify Blobs. Nuovi file entro 4 MB: backup automatico se sei collegato. I file sopra 4 MB restano locali. Prima di recuperare allegati su un nuovo dispositivo occorre ripristinare il backup JSON dell'agenda che contiene gli ID di note e eventi. Nessun dato e cifrato end-to-end. Testa su HTTPS/Netlify prima di eliminare gli originali.
+
+## Versione 7: agenda su tutti i dispositivi
+- In Collegamenti si crea un account con email e password (Netlify Identity). Accedendo con la stessa email, eventi, note, contatti e personalizzazioni si aggiornano su ogni dispositivo: subito dopo un salvataggio, al ritorno sull'app e ogni 20 secondi mentre è aperta.
+- Ogni account vede soltanto la propria agenda (`/api/sync`, Netlify Database). Se lo stesso elemento cambia su due dispositivi, vale la modifica più recente.
+- Offline si continua a lavorare: le modifiche partono al ritorno della connessione.
+- Foto e allegati NON si sincronizzano; per quelli resta il backup cloud con codice privato.
+- `client/account.js` viene impacchettato in `public/account.js` da `npm run build`. Schema in `db/schema.ts`, migrazioni in `netlify/database/migrations`.
